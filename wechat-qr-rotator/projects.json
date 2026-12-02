@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-12-02",
   "active": [
     "wwwzhouhui/skills_collection",
     "wwwzhouhui/2025dify-dsl/dify-for-dsl",
@@ -85,6 +85,14 @@
       "repos": 26,
       "pushed": 26,
       "note": "清单增至 26 后的首轮；25 个仓库与 skills_collection 均一次推送成功；SKILL.md 的 alt 由文件名改回「技术交流群」"
+    },
+    {
+      "date": "2026-12-02",
+      "from": "https://mypicture-1258720957.cos.ap-nanjing.myqcloud.com/Obsidian/image-20261128201656089.png",
+      "to": "https://mypicture-1258720957.cos.ap-nanjing.myqcloud.com/Obsidian/image-20261202105240342.png",
+      "repos": 26,
+      "pushed": 26,
+      "note": "aitop100_nano_banana 首推缺凭据，改用 wwwzhouhui 既有 token 补推成功；skills_collection main 另做 worktree 补提交"
     }
   ]
 }
