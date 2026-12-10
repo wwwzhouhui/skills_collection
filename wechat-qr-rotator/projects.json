@@ -99,8 +99,8 @@
       "from": "https://mypicture-1258720957.cos.ap-nanjing.myqcloud.com/Obsidian/image-20261202105240342.png",
       "to": "https://mypicture-1258720957.cos.ap-nanjing.myqcloud.com/Obsidian/image-20261210113919916.png",
       "repos": 26,
-      "pushed": 22,
-      "note": "首轮 push 中途被中断且未落 rounds；aitop100_nano_banana 复用 wwwzhouhui PAT 补推成功；hailaobao2026 名下 4 个仓库的 ghp_ token 全部失效（401 Bad credentials），待用户提供新 PAT"
+      "pushed": 26,
+      "note": "首轮 push 中途被 SIGTERM 中断且未落 rounds；aitop100_nano_banana 复用 wwwzhouhui PAT 补推；hailaobao2026 的旧 ghp_ token 已失效，改用新细粒度 PAT（x-access-token 写法写入 remote）后 4 个仓库补推成功，最终 26/26"
     }
   ]
 }
