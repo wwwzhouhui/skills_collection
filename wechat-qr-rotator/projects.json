@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-10",
   "active": [
     "wwwzhouhui/skills_collection",
     "wwwzhouhui/2025dify-dsl/dify-for-dsl",
@@ -93,6 +93,14 @@
       "repos": 26,
       "pushed": 26,
       "note": "aitop100_nano_banana 首推缺凭据，改用 wwwzhouhui 既有 token 补推成功；skills_collection main 另做 worktree 补提交"
+    },
+    {
+      "date": "2026-12-10",
+      "from": "https://mypicture-1258720957.cos.ap-nanjing.myqcloud.com/Obsidian/image-20261202105240342.png",
+      "to": "https://mypicture-1258720957.cos.ap-nanjing.myqcloud.com/Obsidian/image-20261210113919916.png",
+      "repos": 26,
+      "pushed": 22,
+      "note": "首轮 push 中途被中断且未落 rounds；aitop100_nano_banana 复用 wwwzhouhui PAT 补推成功；hailaobao2026 名下 4 个仓库的 ghp_ token 全部失效（401 Bad credentials），待用户提供新 PAT"
     }
   ]
 }
