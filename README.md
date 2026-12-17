@@ -4,9 +4,31 @@
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Version](https://img.shields.io/badge/version-0.0.32-green.svg)
-![Skills](https://img.shields.io/badge/skills-33-orange.svg)
+![Skills](https://img.shields.io/badge/skills-34-orange.svg)
 
 > 分享一些好用的 Claude Code Skills，自用、学习两相宜，适用于 Claude Code v2.0 及以上版本。
+
+## 💗 赞助商
+
+<details open>
+<summary>点击折叠</summary>
+
+<table>
+  <tr>
+    <td align="center" width="180">
+      <a href="https://www.runninghub.ai/call-api?source=github" target="_blank">
+        <img src="assets/runninghub/logo1.png" alt="RunningHub API" width="72" />
+        <br />
+        <strong>RunningHub API</strong>
+      </a>
+    </td>
+    <td>
+      感谢 <strong>RunningHub</strong> 赞助了本项目！RunningHub API 单一接口直连 <strong>400+ 主流大模型</strong>（Seedance、Kling、MiniMax、Nano Banana、Veo 等，8000+ 版本任选），支持 LLM、多模态、工作流及 AI 应用一站式接入。Seedance 满血版 API 接入全网骨折价，在线工具低至 <strong>0.21 元/秒</strong>，节省 <strong>60%-80%</strong> 成本！超稳定高并发、随用随充按需弹性付费，支持无限画布、ComfyUI、Agent 等在线工具从剧本到成片全链路制作，获数千家企业信赖与 500 万 C 端月活验证。通过<a href="https://www.runninghub.ai/call-api?source=github" target="_blank">此链接</a>即可免费测试 API，折扣获取与免费测试联系：<code>zhenyuedong@haima.me</code>。
+    </td>
+  </tr>
+</table>
+
+</details>
 
 ## 项目介绍
 
@@ -16,6 +38,7 @@ Claude Skills 是 Claude Code 的扩展能力，通过编写技能文档（Skill
 
 ### 核心功能
 
+- **AI 电影导演**: 跨题材 AI 电影导演（cinematic-director）——适配火山引擎方舟 Seedance 2.5/2.0 + Seedream 5.5/5.0，覆盖剧本分镜、生图修图、接镜连戏、拍前质检、480p 试片→720p/1080p 定稿、审片诊断与跨模型转写
 - **自动化工具**: Excel 报表生成、PPT 生成、GitHub Trending 追踪
 - **内容生成**: 技术文章、公众号封面、README 文档生成
 - **公众号排版**: Markdown 一键排成公众号可粘贴 HTML（hailaobao-gzh-design）——7 套排版风格、AI 按规则改写、页面上一键复制、粘进编辑器样式全保留，零 npm 依赖
@@ -42,6 +65,7 @@ Claude Skills 是 Claude Code 的扩展能力，通过编写技能文档（Skill
 
 | Skill 名称 | 功能说明 | 技术栈 | 更新时间 | 作者 | 版本 |
 | ----------------------- | ------------------------------------------------------------ | ------------------------------------ | -------------- | ---------- | ----- |
+| cinematic-director | 跨题材 AI 电影导演（适配火山引擎剧创 / 方舟 Seedance 2.5 / 2.0 + Seedream 5.5 / 5.0）：覆盖故事与分镜设计、静帧生图与修图、表演对白与调度、按戏定时（4–30s 分时段拆写）、接镜连戏与尾帧衔接、拍前质检（首图运动/接触/隐私风控规避）、审片诊断与跨模型提示词转写；内置三套结构化输出模板与零依赖 Node 调用脚本（`--dry-run` 预检、`--draft` 480p 试片、`-return-last-frame` 尾帧接镜） | Node.js（内置 fetch）、火山方舟 Seedance 2.5/2.0 API、Seedream 5.5/5.0 API | 2026年12月17日 | wwwzhouhui | 1.0.0 |
 | workbuddy-data-migrator | WorkBuddy 数据安全迁移：将当前用户 `.workbuddy` 整目录迁到非系统盘，默认目标为 `D:\aiwork\WorkBuddy_C`；先只读检查，确认退出后复制并校验 SHA-256，保留旧备份、建立 NTFS junction，支持按本轮状态文件回滚；旧备份清理须另行确认，不把会话、数据库或身份材料当作可删除缓存 | Windows PowerShell 5.1、robocopy、NTFS junction | 2026年11月5日 | hailaobao2026 | 未标注 |
 | article-cover-generator | 文章封面 AI 生成：输入文章标题+内容（或文章文件路径），自动提炼主题视觉符号并撰写中文提示词；默认使用第三方中转站 gpt-image-2.5，也可选择魔搭社区 ModelScope 的 MiniMax/MiniMax-H3-Image，一个脚本分别适配两套异步协议并走完创建任务→轮询→下载→格式/尺寸检测；支持 16:9 / 9:16 / 3:4 / 4:3 / 1:1 五种构图比例，密钥按服务分别存技能根目录 .env，零 npm 依赖 | Node.js（≥18，内置 fetch）、gpt-image-2.5 中转站 API、ModelScope MiniMax-H3-Image API | 2026年11月17日 | wwwzhouhui | 1.1.0 |
 | wsl-disk-cleanup | WSL 磁盘一键清理：不进 WSL Linux 终端、不用管理员权限，通过 Windows 侧 `wsl.exe` 完成「枚举发行版 → 只读扫描 Docker 容器/镜像/卷/占用 → 列清单用户确认范围 → 停用 1Panel 防容器自愈重建 → Docker 全清 → ext4.vhdx 原生压缩 → 前后对比报告」。脚本经 stdin 管道送入 WSL 执行（避开命令替换与路径转换陷阱）；`--compact` 前自动处理 sparse 互斥；WSL ≥ 3.0.3 即可，旧版降级 diskpart 方案内置。实测：vhdx 80G→57G、Docker 数据 24G→150M、宿主机磁盘可用 +8G | Bash、wsl.exe（WSL 3.0.3+）、Docker CLI、systemd | 2026年10月17日 | wwwzhouhui | 1.0.0 |
@@ -77,6 +101,41 @@ Claude Skills 是 Claude Code 的扩展能力，通过编写技能文档（Skill
 | excel-report-generator | 自动化 Excel 报表生成器，支持从 CSV、DataFrame、数据库生成专业 Excel 报表，包含图表、样式、模板填充等高级功能 | Python、pandas、openpyxl、xlsxwriter | 2025年11月12日 | hailaobao2026 | 1.0.0 |
 
 ## Skill 功能详解
+
+### 🎬 Cinematic Director（跨题材 AI 电影导演 · Seedance / Seedream 全流程）
+
+**核心功能：**
+
+- ✅ **导演全流程统筹**：从故事与影片创作卡（[film-card.md](cinematic-director/references/film-card.md)）、摄影与场面调度（[craft.md](cinematic-director/references/craft.md)、[production.md](cinematic-director/references/production.md)）到逐镜选法（文生 / 单首帧 / 首尾帧 / 全模态 `@图像1 @视频1 @音频1` / `edit` / `extend`），统一用结构化输出模板交付
+- ✅ **火山引擎 Seedance + Seedream 深度适配**：默认 `doubao-seedance-2-5-260628`（4–30s）与 `doubao-seedream-5-5-261028`（1K/1.5K/2K、`--no-watermark`）；内置模式互斥校验、时长防漂移（显式 `--dur`）、静音省 token（`--no-audio`）及写实人脸 `PrivacyInformation` 风控规避指南
+- ✅ **拍前质检与接镜连戏**：开拍前检查首图隐含运动、抓握/穿戴接触物理与左右方位；支持 `--return-last-frame` 尾帧接镜，并在末帧遮挡时自动切换反打切镜
+- ✅ **低成本试片与审片返工**：先用 `480p`（实测费用约为 `720p` 的 44.5%）验证动作与台词节奏，再按时间码定位首个偏差并升 `720p / 1080p` 定稿；支持 `--dry-run` 零成本离线校验参数
+- ✅ **跨模型意图转写**：保留戏剧目标与连戏约束，支持在 Seedance 与通用分镜/其他视频模型之间转写提示词
+
+**关键命令：**
+
+```bash
+# 1. 离线参数互斥与文件路径校验（不扣费，无 API Key 也可运行）
+node cinematic-director/scripts/ark-media.mjs vid --prompt "测试镜头" --dur 4 --ratio 16:9 --res 480p --no-audio --dry-run
+
+# 2. Seedream 5.5 生成 16:9 无水印首帧
+node cinematic-director/scripts/ark-media.mjs img --prompt "..." --size 2048x1152 --no-watermark --out ./out
+
+# 3. Seedance 2.5-flash 480p 试片（带尾帧导出）→ 审片确认后升 720p 定稿
+node cinematic-director/scripts/ark-media.mjs vid --model doubao-seedance-2-5-flash-261115 --prompt "..." --first ./out/frame.jpeg --res 480p --dur 4 --no-audio --return-last-frame --out ./out
+```
+
+**实测效果案例：**
+
+1. **案例一：X 热门悬疑短片中文复刻（《爆米花的真相》9:16 竖屏 · 纯中文语音）**
+   - 流程：先以 `480p · 4s` 试片（38,830 tokens，约 ¥1.79）发现 4 秒略短导致中文台词截断，随后按审片反馈升级为 `720p · 6s` 分段提示词（130,500 tokens，约 ¥6.00），全片无任何英文文字或英文字幕。
+   - 480p 试片：[demo-popcorn-cn-480p.mp4](cinematic-director/assets/demo-popcorn-cn-480p.mp4)
+   - 720p 中文成片：[demo-popcorn-cn-720p.mp4](cinematic-director/assets/demo-popcorn-cn-720p.mp4)
+
+2. **案例二：雨夜咖啡馆推门进屋（Seedream 5.5 首帧 → Seedance 2.5-flash 720p 图生视频）**
+   - 流程：Seedream 5.5 出首帧并经拍前检查确认左右方位与握把/持伞动作，再生成 720p · 4s 样片（87,300 tokens，约 ¥4.02）。
+   - 首帧图（2048×1152 无水印）：![雨夜咖啡馆首帧](cinematic-director/assets/demo-rainy-cafe-firstframe.jpeg)
+   - 720p 成片：[demo-rainy-cafe-720p.mp4](cinematic-director/assets/demo-rainy-cafe-720p.mp4)
 
 ### 🗂️ WorkBuddy Data Migrator（WorkBuddy 数据安全迁移）
 
