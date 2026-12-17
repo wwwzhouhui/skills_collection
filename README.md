@@ -2862,6 +2862,14 @@ Skills 是纯文本配置文件，无需构建部署，直接复制到 Claude Co
 
 ## 更新说明
 
+### 2026 年 12 月 17 日 - 新增 cinematic-director（AI 电影导演技能 v1.0.0）
+
+- ✅ 新增 **cinematic-director** Skill v1.0.0，全面适配火山引擎剧创平台与方舟 **Seedance 2.5 / 2.0（视频）+ Seedream 5.5 / 5.0（图片）** 生态；整合 `SKILL.md`、12 个 `references/*.md` 专业模块、`.env.example` 与零依赖调用脚本 `scripts/ark-media.mjs`
+- ✅ 覆盖故事与影片创作卡、摄影与场面调度、静帧出图/修图、按戏定时（4–30s 分时段拆写）、尾帧接首帧（`--return-last-frame`）、拍前质检、审片诊断与跨模型提示词转写，并提供三套固定结构化输出模板（`references/output-templates.md`）
+- ✅ 内置实测避坑与控本基准：支持 `--dry-run` 零成本校验互斥参数；实测 `2.5-flash` 480p 费用约为 720p 的 44.5%；补充写实人脸 `PrivacyInformation` 风控拦截规避方案（暗调/背影/过肩起镜）及尾帧门框遮挡反打判断
+- ✅ `cinematic-director/assets/` 附带两组实测效果案例（X 热门悬疑短片中文复刻 `demo-popcorn-cn-480p.mp4` / `demo-popcorn-cn-720p.mp4`，以及雨夜咖啡馆 `demo-rainy-cafe-firstframe.jpeg` → `demo-rainy-cafe-720p.mp4`）
+- ✅ 项目统计：技能 33 → 34
+
 ### 2026 年 11 月 17 日 - article-cover-generator v1.1.0 双模型支持
 
 - ✅ 在保留默认 `gpt-image-2.5` 中转站路径的基础上，新增魔搭社区 ModelScope `MiniMax/MiniMax-H3-Image` 选择；同一 Node.js 脚本分别适配两套异步创建、轮询和下载协议
