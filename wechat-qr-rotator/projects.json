@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-17",
   "active": [
     "wwwzhouhui/skills_collection",
     "wwwzhouhui/2025dify-dsl/dify-for-dsl",
@@ -101,6 +101,14 @@
       "repos": 26,
       "pushed": 26,
       "note": "首轮 push 中途被 SIGTERM 中断且未落 rounds；aitop100_nano_banana 复用 wwwzhouhui PAT 补推；hailaobao2026 的旧 ghp_ token 已失效，改用新细粒度 PAT（x-access-token 写法写入 remote）后 4 个仓库补推成功，最终 26/26"
+    },
+    {
+      "date": "2026-12-17",
+      "from": "https://mypicture-1258720957.cos.ap-nanjing.myqcloud.com/Obsidian/image-20261210113919916.png",
+      "to": "https://mypicture-1258720957.cos.ap-nanjing.myqcloud.com/Obsidian/image-20261217230801428.png",
+      "repos": 26,
+      "pushed": 26,
+      "note": "改用自写 batch_push 脚本逐仓库提交推送（rotator push 有 CLEAN 跳过坑）；首次 25/26，aitop100 因脚本 token 提取 bug 单独补推；skills_collection 当前已在 main 分支（用户中途切分支并 merge feat），8 个 skill 文件单独提交 3b2550a"
     }
   ]
 }
